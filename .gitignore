@@ -1,0 +1,12 @@
+# Python virtual environment
+.venv/
+
+# Python bytecode caches
+__pycache__/
+*.pyc
+
+# Hypothesis example database (local failure history)
+.hypothesis/
+
+# pytest cache
+.pytest_cache/
