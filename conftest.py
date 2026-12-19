@@ -1,3 +1,5 @@
+import os
+import subprocess
 from hypothesis import settings, Phase, Verbosity
 
 settings.register_profile("db48x", deadline=None)
@@ -11,3 +13,14 @@ settings.register_profile("discovery",
 )
 
 settings.load_profile("db48x")
+
+
+def pytest_report_header(config):
+    """Report db48x bin and commit"""
+
+    binary = os.environ["DB48X_BIN"]
+    commit = subprocess.run(
+        ["git", "-C", os.path.dirname(binary), "describe", "--dirty"],
+        capture_output=True, text=True
+    ).stdout.strip()
+    return f"{binary} @ {commit}"

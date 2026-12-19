@@ -1,6 +1,6 @@
+import os
 import re
 import subprocess
-from pathlib import Path
 from hypothesis import given, settings, example, strategies as st
 from mpmath import mp, mpf
 from decimal import Decimal, getcontext
@@ -28,10 +28,13 @@ class DB48XError(Exception):
 def db48x(rpl: str) -> str:
     """Runs db48x command raising error and returning output."""
 
-    cmd = Path(__file__).resolve().parents[1] / "db48x"
+    cmd = os.environ["DB48X_BIN"]
     res = subprocess.run(
         [str(cmd), '-Z', '-H', '-E', PREFIX + rpl],
-        capture_output=True, text=True
+        capture_output=True, text=True,
+        # Seems to be needed on my NVIDIA machine
+        # Headless mode without sound
+        env={**os.environ, "LIBVA_DRIVER_NAME": "none"}
     )
 
     # Raise db48x error as RuntimeError
