@@ -1,13 +1,11 @@
 import pytest
 from hypothesis import given, settings, example, strategies as st
 from decimal import Decimal, getcontext
+from comparators import decimal_comparator
 from db48x import DB48XBin, DB48XError
 from cases.subtraction import DECIMAL_SUBTRACTION_CASES
 
 PRECISION = 50
-
-def decimal_comparator(a: str, b: str) -> bool:
-    return Decimal(a) == Decimal(b)
 
 def subtract_assert(values, sim):
     (n1, n2) = values
